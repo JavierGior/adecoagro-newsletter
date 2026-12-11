@@ -1,0 +1,873 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Reporte Adecoagro &mdash; 11 de diciembre de 2026</title>
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-plugin-datalabels@2.2.0"></script>
+<script src="https://cdn.jsdelivr.net/npm/chartjs-chart-treemap@2.3.0/dist/chartjs-chart-treemap.min.js"></script>
+<link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500;600&family=DM+Sans:ital,wght@0,300;0,400;0,500;1,300&display=swap" rel="stylesheet">
+<style>
+:root {
+  --bg:          #F5F7F5;
+  --surface:     #FFFFFF;
+  --surface-2:   #EDF2EE;
+  --surface-3:   #E2EBE3;
+  --border:      rgba(0,0,0,0.08);
+  --border-2:    rgba(0,0,0,0.14);
+  --gold:        #2A7A3B;
+  --gold-light:  #1F6030;
+  --gold-dim:    rgba(42,122,59,0.10);
+  --text:        #111C13;
+  --text-2:      #3D6647;
+  --text-3:      #7A9E80;
+  --pos:         #1E7E4E;
+  --pos-bg:      rgba(30,126,78,0.10);
+  --neu:         #8A6A10;
+  --neu-bg:      rgba(138,106,16,0.10);
+  --neg:         #C0392B;
+  --neg-bg:      rgba(192,57,43,0.10);
+  --tw:          #1D9BF0;
+  --ig:          #E1306C;
+  --fb:          #1877F2;
+}
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+html { scroll-behavior: smooth; }
+body { font-family: 'DM Sans', sans-serif; background: var(--bg); color: var(--text); min-height: 100vh; overflow-x: hidden; }
+.page-wrap { position: relative; z-index: 1; max-width: 980px; margin: 0 auto; padding: 0 24px 80px; }
+.hero { position: relative; padding: 64px 0 52px; overflow: hidden; animation: fadeDown 0.8s ease both; }
+.hero::before { content: ''; position: absolute; inset: 0; background: radial-gradient(ellipse 70% 80% at 50% -10%, rgba(42,122,59,0.06) 0%, transparent 70%); pointer-events: none; }
+.hero-grid-lines { position: absolute; inset: 0; background-image: linear-gradient(rgba(0,0,0,0.04) 1px, transparent 1px), linear-gradient(90deg, rgba(0,0,0,0.04) 1px, transparent 1px); background-size: 60px 60px; mask-image: linear-gradient(to bottom, transparent, rgba(0,0,0,0.4) 40%, rgba(0,0,0,0.4) 70%, transparent); }
+.hero-eyebrow { font-family: 'IBM Plex Mono', monospace; font-size: 0.7em; letter-spacing: 0.2em; text-transform: uppercase; color: var(--gold); margin-bottom: 20px; display: flex; align-items: center; gap: 12px; }
+.hero-eyebrow::before { content: ''; display: block; width: 32px; height: 1px; background: var(--gold); }
+.hero-title { font-family: 'Playfair Display', Georgia, serif; font-size: clamp(2.2em, 5vw, 3.2em); font-weight: 700; line-height: 1.1; color: var(--text); letter-spacing: -0.02em; }
+.hero-title em { font-style: italic; color: var(--gold-light); }
+.hero-divider { height: 1px; background: linear-gradient(to right, var(--gold), transparent); margin: 28px 0; width: 60%; }
+.hero-meta { display: flex; align-items: flex-start; gap: 48px; flex-wrap: wrap; }
+.hero-report-date { font-family: 'IBM Plex Mono', monospace; font-size: 0.82em; color: var(--text-2); display: block; margin-top: 20px; padding-left: 4px; }
+.hero-report-date strong { color: var(--text); font-weight: 600; }
+.hero-insights { list-style: none; display: flex; flex-direction: column; gap: 9px; padding: 0; margin: 0; max-width: 580px; }
+.hero-insights li { font-size: 0.88em; color: var(--text-2); padding-left: 20px; position: relative; line-height: 1.55; }
+.hero-insights li::before { content: '—'; position: absolute; left: 0; color: var(--gold); font-weight: 700; }
+.nav-strip { position: sticky; top: 0; z-index: 100; background: rgba(245,247,245,0.92); backdrop-filter: blur(16px); border-bottom: 1px solid var(--border); padding: 0; margin: 0 -24px; animation: fadeDown 0.9s ease both; }
+.nav-inner { max-width: 980px; margin: 0 auto; padding: 0 24px; display: flex; gap: 0; }
+.nav-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; font-weight: 500; letter-spacing: 0.06em; text-transform: uppercase; text-decoration: none; color: var(--text-3); padding: 14px 20px; border-bottom: 2px solid transparent; transition: all 0.2s; white-space: nowrap; }
+.nav-link:hover, .nav-link.active { color: var(--gold); border-bottom-color: var(--gold); }
+.section { margin-top: 56px; opacity: 0; transform: translateY(24px); animation: riseIn 0.6s ease forwards; }
+.section:nth-child(1) { animation-delay: 0.15s; }
+.section:nth-child(2) { animation-delay: 0.30s; }
+.section:nth-child(3) { animation-delay: 0.45s; }
+.section-header { display: flex; align-items: baseline; gap: 14px; margin-bottom: 24px; padding-bottom: 18px; border-bottom: 1px solid var(--border); }
+.section-icon { font-size: 1.1em; line-height: 1; }
+.section-title { font-family: 'Playfair Display', serif; font-size: 1.55em; font-weight: 600; color: var(--text); letter-spacing: -0.01em; }
+.section-count { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; color: var(--gold); background: var(--gold-dim); border: 1px solid rgba(208,249,33,0.25); padding: 2px 9px; border-radius: 3px; margin-left: auto; }
+.summary-card { background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--gold); border-radius: 2px 8px 8px 2px; padding: 20px 24px; font-size: 0.95em; line-height: 1.8; color: var(--text); font-style: normal; font-weight: 400; margin-bottom: 28px; }
+.dashboard-row { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; margin-bottom: 28px; }
+.chart-card { background: var(--surface); border: 1px solid var(--border); border-radius: 8px; padding: 20px; }
+.chart-card-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.65em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 16px; }
+.chart-container { position: relative; height: 180px; }
+.treemap-container { position: relative; height: 180px; }
+.stats-grid { display: flex; gap: 32px; flex-wrap: wrap; margin-bottom: 28px; padding: 20px 24px; background: var(--surface); border: 1px solid var(--border); border-radius: 8px; }
+.stat-group-title { font-family: 'IBM Plex Mono', monospace; font-size: 0.65em; letter-spacing: 0.14em; text-transform: uppercase; color: var(--text-3); margin-bottom: 12px; }
+.stat-line { font-family: 'IBM Plex Mono', monospace; font-size: 0.82em; color: var(--text-2); line-height: 2; display: flex; align-items: center; gap: 6px; }
+.stat-val { font-weight: 600; }
+.stat-val.pos { color: var(--pos); }
+.stat-val.neu { color: var(--neu); }
+.stat-val.neg { color: var(--neg); }
+.filter-bar { display: flex; gap: 8px; margin-bottom: 20px; flex-wrap: wrap; }
+.filter-btn { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; font-weight: 500; letter-spacing: 0.05em; padding: 6px 16px; border-radius: 3px; border: 1px solid; cursor: pointer; background: transparent; transition: all 0.18s; }
+.filter-btn-all   { border-color: var(--text-3); color: var(--text-3); }
+.filter-btn-pos   { border-color: var(--pos); color: var(--pos); }
+.filter-btn-neu   { border-color: var(--neu); color: var(--neu); }
+.filter-btn-neg   { border-color: var(--neg); color: var(--neg); }
+.filter-btn-all.active, .filter-btn-all:hover   { background: var(--text-3); color: var(--bg); }
+.filter-btn-pos.active, .filter-btn-pos:hover   { background: var(--pos); color: var(--bg); }
+.filter-btn-neu.active, .filter-btn-neu:hover   { background: var(--neu); color: var(--bg); }
+.filter-btn-neg.active, .filter-btn-neg:hover   { background: var(--neg); color: var(--bg); }
+details.accordion { border: 1px solid var(--border); border-radius: 8px; overflow: hidden; margin-bottom: 8px; }
+details.accordion > summary { padding: 16px 22px; cursor: pointer; background: var(--surface); font-weight: 500; font-size: 0.88em; color: var(--text-2); display: flex; justify-content: space-between; align-items: center; list-style: none; user-select: none; transition: background 0.2s; }
+details.accordion > summary::-webkit-details-marker { display: none; }
+details.accordion > summary:hover { background: var(--surface-2); color: var(--text); }
+.accordion-arrow { font-size: 0.7em; color: var(--text-3); transition: transform 0.25s; }
+details.accordion[open] > summary .accordion-arrow { transform: rotate(180deg); }
+.accordion-body { padding: 24px; }
+details.empresa-accordion { border: 1px solid var(--border); border-radius: 6px; margin-bottom: 8px; overflow: hidden; }
+details.empresa-accordion > summary { padding: 12px 16px; cursor: pointer; background: var(--surface); display: flex; align-items: center; gap: 10px; list-style: none; user-select: none; transition: background 0.15s; font-size: 0.88em; }
+details.empresa-accordion > summary::-webkit-details-marker { display: none; }
+details.empresa-accordion > summary:hover { background: var(--surface-2); }
+.empresa-name { font-weight: 600; flex: 1; text-transform: uppercase; letter-spacing: 0.04em; font-family: 'IBM Plex Mono', monospace; font-size: 0.9em; }
+.empresa-badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; background: var(--surface-3); border: 1px solid var(--border); color: var(--text-3); padding: 2px 10px; border-radius: 20px; }
+ul.article-list { list-style: none; display: flex; flex-direction: column; gap: 12px; }
+li.article-item { padding: 16px 20px; border-radius: 6px; background: var(--surface); border: 1px solid var(--border); border-left: 3px solid var(--text-3); transition: border-left-color 0.2s, background 0.2s; }
+li.article-item:hover { background: var(--surface-2); }
+li.article-item[data-sentimiento="positivo"] { border-left-color: var(--pos); }
+li.article-item[data-sentimiento="neutro"]   { border-left-color: var(--neu); }
+li.article-item[data-sentimiento="negativo"] { border-left-color: var(--neg); }
+li.article-item.oculto { display: none; }
+.article-title { font-weight: 500; font-size: 0.9em; line-height: 1.45; margin-bottom: 8px; }
+.article-title a { color: var(--text); text-decoration: none; transition: color 0.2s; }
+.article-title a:hover { color: var(--gold-light); }
+.article-meta { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 8px; }
+.article-time { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; color: var(--text-3); }
+.badge { font-family: 'IBM Plex Mono', monospace; font-size: 0.65em; font-weight: 600; letter-spacing: 0.08em; text-transform: uppercase; padding: 2px 8px; border-radius: 2px; }
+.badge-pos  { background: var(--pos-bg); color: var(--pos); border: 1px solid rgba(63,184,130,0.3); }
+.badge-neu  { background: var(--neu-bg); color: var(--neu); border: 1px solid rgba(201,168,76,0.3); }
+.badge-neg  { background: var(--neg-bg); color: var(--neg); border: 1px solid rgba(224,85,85,0.3); }
+.badge-adec { background: var(--gold-dim); color: var(--gold); border: 1px solid rgba(208,249,33,0.25); font-size: 0.6em; }
+.platform-tag { font-family: 'IBM Plex Mono', monospace; font-size: 0.65em; font-weight: 600; letter-spacing: 0.05em; padding: 2px 8px; border-radius: 2px; color: #fff; }
+.article-link { font-family: 'IBM Plex Mono', monospace; font-size: 0.72em; text-decoration: none; transition: opacity 0.2s; display: inline-flex; align-items: center; gap: 4px; }
+.article-link:hover { opacity: 0.7; }
+.feedback-bar { margin-top: 10px; padding-top: 8px; border-top: 1px dashed var(--border); display: flex; gap: 6px; align-items: center; }
+.feedback-bar::before { content: 'Fue util?'; color: var(--text-2); font-size: 0.72em; margin-right: 4px; opacity: 0.7; }
+.thumb { background: transparent; border: 1px solid var(--border); border-radius: 6px; padding: 2px 10px; cursor: pointer; font-size: 0.95em; line-height: 1; transition: all 0.15s; }
+.thumb-up   { color: #66bb6a; }
+.thumb-down { color: #ef5350; }
+.thumb:hover:not(:disabled) { border-color: var(--gold); transform: translateY(-1px); }
+.thumb.voted.thumb-up   { background: rgba(46, 125, 50, 0.18); border-color: #2e7d32; }
+.thumb.voted.thumb-down { background: rgba(198, 40, 40, 0.18); border-color: #c62828; }
+.thumb:disabled { opacity: 0.35; cursor: not-allowed; }
+@keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:translateY(0); } }
+@keyframes riseIn   { from { opacity:0; transform:translateY(24px); } to { opacity:1; transform:translateY(0); } }
+@media (max-width: 680px) { .dashboard-row { grid-template-columns: 1fr; } .nav-link { padding: 12px; font-size: 0.68em; } }
+</style>
+<meta name="robots" content="noindex,nofollow">
+<script>
+(function(){
+  if (window.location.hash.indexOf('access=ADCGnews2026') === -1) {
+    document.documentElement.innerHTML =
+      '<html><body style="font-family:sans-serif;text-align:center;padding:60px">' +
+      '<h2>Acceso restringido</h2>' +
+      '<p>Este reporte es de uso interno Adecoagro. Pedi el link al equipo.</p>' +
+      '</body></html>';
+  }
+})();
+</script>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="hero">
+    <div class="hero-grid-lines"></div>
+    <div class="hero-eyebrow">Inteligencia Medi&aacute;tica</div>
+    <h1 class="hero-title">Reporte <em>Adecoagro</em></h1>
+    <p class="hero-report-date">Fecha del Reporte: <strong>11 de diciembre de 2026</strong></p>
+    <div class="hero-divider"></div>
+    <ul class="hero-insights"><li>Adecoagro obtiene visibilidad ejecutiva por inversión USD 1.800M en RIGI: proyecto integra Vaca Muerta-agro con potencial de duplicar producción de fertilizantes, generando ventaja competitiva por costos de energía.</li><li>Presión sectorial en ganadería y lácteos: retracción de rodeo lechero (-5% anual) y volatilidad en precios de carne se contraponen al momentum de Adecoagro en insumos agrícolas de mayor margen.</li><li>Oportunidad de posicionamiento: recuperación en exportaciones agrícolas (soja, trigo, carne) y apertura de cuota comercial a EE.UU. crean demanda potencial para productos de fertilización de alto rendimiento.</li></ul>
+  </div>
+</div>
+<nav class="nav-strip">
+  <div class="nav-inner">
+    <a href="#sec-noticias" class="nav-link">&#128240; Noticias (5)</a>
+    
+    <a href="#sec-empresas" class="nav-link">&#127970; Empresas (1)</a>
+    <a href="#sec-sector"   class="nav-link">&#127807; Sector (31)</a>
+  </div>
+</nav>
+<div class="page-wrap">
+
+  <section class="section" id="sec-noticias">
+    <div class="section-header">
+      <span class="section-icon">&#128240;</span>
+      <h2 class="section-title">Noticias Principales</h2>
+      <span class="section-count">5 art&iacute;culos</span>
+    </div>
+    <div class="summary-card">Adecoagro protagonizó un movimiento estratégico de alto impacto: presentó un plan de inversión de USD 1.800 millones ante el RIGI para duplicar la producción de urea y fertilizantes, integrando recursos de Vaca Muerta con operaciones agrícolas. La iniciativa fue cubierta por medios líderes (Infobae, Clarín, Google News) con sentimiento positivo. El CEO de la compañía afirmó que "Vaca Muerta es lo mejor que le puede pasar al agro", posicionando la iniciativa como catalizadora de competitividad en el sector mediante gas a menor costo.</div>
+        <div class="dashboard-row">
+      <div class="chart-card">
+        <div class="chart-card-title">Distribuci&oacute;n de Sentimiento</div>
+        <div class="chart-container"><canvas id="chartWebSent"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Top Fuentes de Cobertura</div>
+        <div class="chart-container"><canvas id="chartMarcas"></canvas></div>
+      </div>
+    </div>
+    <details class="accordion" style="margin-top:20px">
+      <summary>Ver 5 art&iacute;culos <span class="accordion-arrow">&#9660;</span></summary>
+      <div class="accordion-body">
+        <div class="filter-bar">
+          <button class="filter-btn filter-btn-all active" onclick="filtrar('web','all',this)">Todos (5)</button>
+          <button class="filter-btn filter-btn-pos" onclick="filtrar('web','positivo',this)">Positivo (3)</button>
+          <button class="filter-btn filter-btn-neu" onclick="filtrar('web','neutro',this)">Neutro (2)</button>
+          
+        </div>
+        <ul class="article-list"><li class="article-item" data-sentimiento="positivo" data-prefix="web">
+    <div class="article-title"><a href="https://www.google.com/goto?url=CAESjQEBxCJF17HLpVkocc3niA4TtOGQko7RHXFQphvLSFycxnNCP26osCgfRv22xnBXferkPOIja2ZiDmOx8xgkxnLQZZ0SI0doInv1Ygd20ndX-0jOEtGtNcO4U78_eGlz3z7NJBJ-8q3lvrV5mpzKXh0TItBVtcZVXFwdp9psxfNjMzuJrHd0u-LlwYAmKt0&gsessionid=nPWKUobEYyaDaSLvMVxaFrDb0HlyH7eZaMJnzyHavd7qkaxKCaYM5g" target="_blank">Profertil presentó un RIGI de US$ 1.800 millones para ...</a></div>
+    <div class="article-meta">
+      <span class="article-time">hace 21 horas &middot; Google News</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://news.google.com/rss/articles/CBMi0wFBVV95cUxNcnNpLU1mY0laWGFuakJBc1l0WUI3ZzFhdHdvQVEtb2xpWm1VTktwOEljUVdVRjkza3dtZGlnWXR5Y1JEcnIzOEExN0J1NlJtN1d2WlBXZ25CX1dHZkNYZ25JVWhTd1dEUnkxTHdoVFB4NHJEcnctR3N6LUdTOU5uUVBoMHBVbEdTOGlMQl9xSVVPaExEUFFlYlhWNURwaVI2ajlSYWpzRV9SQWtfYmF5Vm9kX2VadVY5Qlk0Szg4bF9mSGNBb3hEQ1N6NU5nQnNVb0dV?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Portal ON24</a> &middot; <a href="https://news.google.com/rss/articles/CBMiiAJBVV95cUxOY0F2WXBNVXZVdTJQVXZZRVVrN0Z3d0dLZFNwRXNFU1dyYTlJdk9YRjYtekNRM1NrVzQtbnpaOWVzSUlFYXJfYUc0WmdMeDRQbll5TFYybWN1NHk0Zi1XUzE5aHlhaWNDdFFMTHgtMlBtbTdDYUJKNDRKVkdNRHRreWFSYm02LTNHUDlKV0tLc2FCSzQ3MEROUWIyVWkxdzNHOGdFS3NYaHVQcnMxa2Z6T215aHVlOTgwOHdCMk1hRlRGSkVCV2wyYkp3aE9NOFpFWlpPQy1SdW9oc3JnaDcxWF8wTUVIOVIzdmphbG94dDNmakwxT01vVnJhdXo1aVpDdkdoMVliWVTSAYgCQVVfeXFMTmNBdllwTVV2VXUyUFV2WUVVazdGd3dHS2RTcEVzRVNXcmE5SXZPWEY2LXpDUTNTa1c0LW56Wjllc0lJRWFyX2FHNFpnTHg0UG5ZeUxWMm1jdTR5NGYtV1MxOWh5YWljQ3RRTEx4LTJQbW03Q2FCSjQ0SlZHTUR0a3lhUmJtNi0zR1A5SldLS3NhQks0NzBETlFiMlVpMXczRzhnRUtzWGh1UHJzMWtmek9teWh1ZTk4MDh3QjJNYUZURkpFQldsMmJKd2hPTThaRVpaT0MtUnVvaHNyZ2g3MVhfME1FSDlSM3ZqYWxveHQzZmpMMU9Nb1ZyYXV6NWlaQ3ZHaDFZYllU?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Bloomberg Línea</a> &middot; <a href="https://news.google.com/rss/articles/CBMi7AFBVV95cUxQNGYtRkpXTkpGSkQtVzBMMVlNTEtlU2JDV21ZLTNjTmhNcFBockpwME9zZHFzdGtVTkdlbVZOay1EMUxhUHVsVDlhV3Z5dVlIOXRSTFhzQ0hBVkU5cGZ2X0NTUVYyVzU5Z1JYY0VlbWNRWk8xZnpmdmswZ2hITXBvTm1DSWFFWmVJVS1DWUZRUEgyWkc2T3pnY18zRW5OdXk4bWJDNVpuU1cyX0RFLWlPQ0NkOTdZTlM2a2ZqRTJ2MU9kOGdnUF9XUWctZ1ViWXVoM1ppVHpuME5KeXRCak5NdzN5aUlvRXNXN1BWNNIBhwJBVV95cUxNeC1hWjh1RHhLakFvc3pUTzYxU0d1M0FNX1pmUUI0QkNjVkpYRnd3UDRPaGtTVU9XdS0wZ3gyNkp3bURieEJxVG1oajJORGNYYThVdVBwTTRxM0xuWG1wV1A4bWYzeTB6U29vQ1BnVzZlX29GdVo4Tmg0c1pTVVFCQ3NZelFySkgzT0l5NldlalVFS3RFWExZemQzckg5QXlhcW1tbFFuMVdoYzVrRkg5ZlVSYjV1dENVQTBqMF9NQnNDUUhZNGNGeGFTTUVwTS1OLTJBNllrU1QtcGRpZjZwXzJEdnItaHItbW0zNEJJNnZTTmxsSVFPOTgxeDRPaUhpOURRckJlWQ?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Infobae</a> &middot; <a href="https://news.google.com/rss/articles/CBMizwFBVV95cUxNVkc1N2lGQVlCZ1FiMHZaMDBiVWh5a0hzV192ZzBsbGNLMENleklURHlnVTBQYm9XaFY4d0MycmFKam1ibUdZemkyUk9XV1FpaWgyNFNlY2VCNzJKMVlyU2t0MEkxNXhDbGVQb0hmajRMbHdlY1VEVGZHUXZSemdmZm13SmJxUnRMaS1odFJ5ZnJjQ0V2R1dzSkhfR1lDa200elNUM1RPSGhFMG1NOFBzWHJPQ0tOMFZ0Y2ZMWVVray1yS2lOZ2N3N2I1SlQ1em_SAc8BQVVfeXFMTVZHNTdpRkFZQmdRYjB2WjAwYlVoeWtIc1dfdmcwbGxjSzBDZXpJVER5Z1UwUGJvV2hWOHdDMnJhSmptYm1HWXppMlJPV1dRaWloMjRTZWNlQjcySjFZclNrdDBJMTV4Q2xlUG9IZmo0TGx3ZWNVRFRmR1F2UnpnZmZtd0picVJ0TGktaHRSeWZyY0NFdkdXc0pIX0dZQ2ttNHpTVDNUT0hoRTBtTThQc1hyT0NLTjBWdGNmTFlVa2stcktpTmdjdzdiNUpUNXpv?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Shale24</a> &middot; <a href="https://news.google.com/rss/articles/CBMixwFBVV95cUxPcUlCdjdoeWdvUFY1N1JKa0k2VkdRdXdXaV9WRUxGbFdUcjY4Q3FYTDRGdmN3X2o2R0tkNk9DLVR5LUpHMEFJT3dpLWQ5WUdtUWJkQ0lwdzQ0alItUEQyUjh6YmtHTGhfOXB3QUVGNjRlYVVUdjRYbUM4RnNiOThCVk1QU3ZjakJTdUd0bXdSajYzWml3Q3RUTkFpamJwZm04VlN5OU5FazVwcW5DTU5ySXgyb0tvU1BySjFtdmJsQ3pnMmRGUGhv0gHMAUFVX3lxTE1oR1lINkpEeW1RX2UzWllQQ0dGX2NZNjVfVm1FSmJHSGx3WEJzZURLV3VraGtwOURmdmpENEdVYWw0eEdwSEVCTU1xa3NmaU1wTFptNmdUZ0hXZlVJWFZ1c09kdEY0QVE0eGxDQnVYOWRob1d1djloM0lZTVFwZ3NEZzZ2TUczNkRLME5nUkNkaHk4U3k5YzBLY1dTQ0NBNWVSTnlGRzlqWDVlY2RDVmZKbUJQSVFSNks1MWNESGVoc0VRaHlZdTl5VlE2bw?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Forbes Argentina</a> &middot; <a href="https://news.google.com/rss/articles/CBMi0gFBVV95cUxNZW0tbC12cTZDUFBHUTE2SkxZTEJuNWFWZU0zVlE5VnZQWkdwTVNTcS1WVmdieVc0aWpjU3MzTGVhRi0zcnc2ZTQ5N1g0UXg5OHJLMW9XU3ZleGVTYnBOT3BGSmVKc280X3UtbFZ2YXBoWWRNeGt1MzZPeTEzTVdIVHBlWXhoUG9Jb0NWc1JmRFhVRGx2Qm9ScXA1SHpjdjhNM0lydU1FcjZfM3RaX2hMY3o1UzlWblNiZzhfVEYyZ2J3aE9ta2lTUFZJMFJFc2VMUXfSAewBQVVfeXFMUDVGYlBqMlN6d29vS05FckN2Um9kTEowUy1VenM4ZjYwMF9UNnRZYnFRQjNhb2FqZEQ3SGNPUG9kaHA0M1hDRnB2b3B1eFdHRXVzQkY2WFdFdXA5dmNaQjZsS3djc2FWaFFoS0hkREFyeVQxQWRFcF85WTNrUkpzeU9LWV9kUmV5UEptV3ZCbzM2eWtmb3NYaWVkN09FbnhkSmJkS1RkX25pUlg2QVFVTmxvcVIwSy1ub1NwUkd1alNMYkJnMDVqSFR4cEFvRkxqeFBOeGR6aXBrNEJaZ3lWUHBCMFJZUWowQ3IyckY?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">El Cronista</a> &middot; <a href="https://news.google.com/rss/articles/CBMiyAFBVV95cUxQblZHYnJRWjFsTnMzSW9PM0h5NFc4dnctZXhSZ2R3dzdpa3pQZWhid0hTeGdqUHdwckIzYlRUYThyMEp3TnJraktldy1iLUtON3JxTDB2Z0Y4YlpMQkNRdm5wNXd6ZkczRUItRjRiTjJVRG1NSl84anczSkhBTk8xaWhlNlR3cS1hRkFLVmd5Uk1ROWlrQ0dhd0VhVWpZcFNhbXBhSGZfemxkVjJtLWozeWFKZVBwZFhlUjJIUnhwVE9KOHpDTFY0NA?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Rosario Finanzas</a> &middot; <a href="https://www.infobae.com/economia/2026/12/10/profertil-presento-al-rigi-su-plan-de-expansion-invertira-usd-1800-millones-para-duplicar-su-produccion-de-urea/" target="_blank" style="color:var(--text-3);text-decoration:underline">infobae.com</a> &middot; <a href="https://news.google.com/rss/articles/CBMi-gFBVV95cUxPZHI3WDJWMTBQbEFZbmx2R0tEb2NsSFZJWk0tWFN3eVh1UVZnZldRX0h1SWRjejR3bDZVcVo5ZEwzeDBNcU5XRmdwODJnXzhTZlBNcnJaRk4xbTM0NEhjUzg0R2c3OXNsd09ST1NxYWRwUUR0bmR2a1RGNXFjX1lZR1dWSU8teGFRUWJERWV0MUMxSlF6T3AtODlfeE82VWcyeUZPWk9hOEtNWHhVSkR1V2dnX2pZeEs4eW0yYXM5Z0huSVpybmU3ZFNUcDNxX1VXU2tHSjBveHhrWDQtdXVLNGtnMHdXbDdCalZ1clJwN2FfRk91eThXZTVR0gGCAkFVX3lxTE0xd0hoc1NlQmxBcmdNdktFdlAtZTkwdWEzbnZiMWxxdkxlNFZXWjRaNlc4ejBfM1Bad05XVy04OFVDLV80eVJPenNoR2FKeFJqcFZBbFI4TEVLelduVkt3ME5uTFI3NUZrQi04cVlGLTVzbEZObkFUc1BlS09JRy1zaVJkT1hUcGp6a2hyQko1UVZGY2puVy1iVW1ycVBCdzBzSW5IOXJYV0lHM2hrYkxldUJlRlRnQUhUbDBsbVRVSERLRno3ZWxnZVo5MVo2ZDB4dFNFWWl6bnBEcVZfNUxQWGhBUk1jMGdDbWhrNWhwVm9HeEJ5VEdnRy1idENIWXNkZw?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Diario Río Negro</a> &middot; <a href="https://news.google.com/rss/articles/CBMiuwFBVV95cUxOUTc2VWVhUjNuQ2pyWms4ZXZmaFE5NktQbUJNd0hIMGh6Rl9RTnZZUmF0bmlWcGNXaXZZUDRfelYxXzM5TW5uaFFCaW43MFlSYTdqVFlmdlUyZWRraVBiNFRSUmxRVXgzN1QybjNic0xTamFRRFNZV1VBOEhnZWlnMWFEdVhvaFZ6TklzV3lMd1BqQVpNY3JPQy14T1ZYa1pvaVhTVktQdlFIZ2FTZVNqUWQ1NFV0TG5sRndF0gHAAUFVX3lxTE9Jbk5KbnpUVTBHLXdwS2Q2NUhyeEs2X2cyTkIzZ2hhTk1SV3AweUZCQ3VOY3k0NUdBSzNsZEhXaXFqZXdZNFFtSnFPMzR4c2Z0ZlM2aW00R2lybmk0ZV9qOE1xcEZnLXJlVFZIX1BERXRuQ2cwVUpuRW1jaDY5dVV4TDVCNGJTQU5VSzF6dWR0bVFCU1o5YXk5MGVUZU0xczgzaEN3QnVrOFk5TExIdW96YnhtXzRuQnRtYmFZSWNiVg?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">iProfesional</a> &middot; <a href="https://news.google.com/rss/articles/CBMi9AFBVV95cUxNRUVWX0FyVVhlOHdLS2NDUGRyY194cVB6R2xuQ2pxNlpKampIQXFsbDMybTdmR3ZBLTJRUnFmOVlZT1RYMUwwWUUwY1VmSExDM3pwb1hPZTdzU3I1VWJPMUdDN0I0dGNobExva2pTZU9SWTRLOXZwMF9VREdITE0xbnc2NThmZVBsb3B1ekMwUDByaUs4SURUTmRyNkxBZjE5d1lzbFN3Q0w4aG55TWVhSlpUWUs0ZlBOQzd0emRUSGlVZ3l6eTJsYXVsWTJNYm11bTloVjkzcEVxUW5laE1lTDMtZVVkdlRsbFpKbEcwenJqT3N2?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Comex Online</a> &middot; <a href="https://news.google.com/rss/articles/CBMivwFBVV95cUxNdTUzdXpJa2c3elItLThaNVFjcVhUekl1ZkVKN0J1WDlIcnpJMEpiR2tYOVJLMkdHclFrQmRLNTN5MF9RQl9WZU1WOTJzS2FibmlRYm9oZ1dPb0JJTFUtNEYydzdodGdmWm4xLTFJNURYZ0c5dmlkcTBJdDAwTDZzWmdkdmRqVVU1RUFkRjVIQkF2dGJ4SDV0Y1VzRkdmb1FLQzh5T25XcDJ0MUNNTUg5ek9ENG5rSlFRNzdQclBhWQ?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">ArgenPorts</a> &middot; <a href="https://news.google.com/rss/articles/CBMi6AFBVV95cUxOMU1Ga1k2dlZuemtraEZoelFUc2VVTmtkZTFmc0h6UVhseFpNZWVwbFNISm5zdDAxSTRjVjNUX1VUYm5lcE85YlY5bDJUWHJaeUZEdVdqVzZZRUM4NW9NMFRpLVRLbHI3enFFTEVNaWJWNmtXT2JPME8wQmdiMU1EZkNqZTg5LVhwcEdCa0kxWTA4LVJ1OHg4VGJ5MkJqOWZlVGpOZVRFTTZwelBSaTh4Z0FNZW1peFZpenhXVGJQWVVRdW4wR2Z1UE9QYWNEei1GQ2NFOWtKMEY4bHV5VE90YVR6Z0NDUU16?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">Diario Neuquino</a></div>
+    <a href="https://www.google.com/goto?url=CAESjQEBxCJF17HLpVkocc3niA4TtOGQko7RHXFQphvLSFycxnNCP26osCgfRv22xnBXferkPOIja2ZiDmOx8xgkxnLQZZ0SI0doInv1Ygd20ndX-0jOEtGtNcO4U78_eGlz3z7NJBJ-8q3lvrV5mpzKXh0TItBVtcZVXFwdp9psxfNjMzuJrHd0u-LlwYAmKt0&gsessionid=nPWKUobEYyaDaSLvMVxaFrDb0HlyH7eZaMJnzyHavd7qkaxKCaYM5g" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.google.com/goto?url=CAESjQEBxCJF17HLpVkocc3niA4TtOGQko7RHXFQphvLSFycxnNCP26osCgfRv22xnBXferkPOIja2ZiDmOx8xgkxnLQZZ0SI0doInv1Ygd20ndX-0jOEtGtNcO4U78_eGlz3z7NJBJ-8q3lvrV5mpzKXh0TItBVtcZVXFwdp9psxfNjMzuJrHd0u-LlwYAmKt0&gsessionid=nPWKUobEYyaDaSLvMVxaFrDb0HlyH7eZaMJnzyHavd7qkaxKCaYM5g" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.google.com/goto?url=CAESjQEBxCJF17HLpVkocc3niA4TtOGQko7RHXFQphvLSFycxnNCP26osCgfRv22xnBXferkPOIja2ZiDmOx8xgkxnLQZZ0SI0doInv1Ygd20ndX-0jOEtGtNcO4U78_eGlz3z7NJBJ-8q3lvrV5mpzKXh0TItBVtcZVXFwdp9psxfNjMzuJrHd0u-LlwYAmKt0&gsessionid=nPWKUobEYyaDaSLvMVxaFrDb0HlyH7eZaMJnzyHavd7qkaxKCaYM5g" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="web">
+    <div class="article-title"><a href="https://www.clarin.com/rural/inversion-us1800-millones-integra-vaca-muerta-campo-presentada-rigi_0_412Ypkrw92.html" target="_blank">Una inversión de US$1.800 millones que integra Vaca Muerta con el campo fue presentada en el RIGI</a></div>
+    <div class="article-meta">
+      <span class="article-time">Thu, 10 Dec 2026 16:24:44 +0000 &middot; Clarín</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://www.clarin.com/rural/inversion-us1800-millones-integra-vaca-muerta-campo-presentada-rigi_0_412Ypkrw92.html" target="_blank" style="color:var(--text-3);text-decoration:underline">Clarín.com</a></div>
+    <a href="https://www.clarin.com/rural/inversion-us1800-millones-integra-vaca-muerta-campo-presentada-rigi_0_412Ypkrw92.html" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/inversion-us1800-millones-integra-vaca-muerta-campo-presentada-rigi_0_412Ypkrw92.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/inversion-us1800-millones-integra-vaca-muerta-campo-presentada-rigi_0_412Ypkrw92.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="web">
+    <div class="article-title"><a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOcE8wRm9RNnNEa3pmaF8tUDlZWDdTSDExVVhSRmRWT2pjS0RtS3RqdzZzQlpweXA3bHkyWWpQb0JYR3AwRW1FTlMzN3NBNUNEem5YbG9aQUdObkVtdi11R1FBVWdQLWo4STd0djJ5WkdmSnZ4eUczUGdYcVBrZUIwWUw0eGpfMVIzZVd0c2t4cGhqU2lqakRQdHZPaXZGbDN6ZnBTeXNCd2pVSHBUbHdGODdDRkrSAbwBQVVfeXFMUGplQjc3bGZjT3lmXzNRTjZSOC1yTmV1cThIU1VOQThIM25HTHIzMU1waUFIdjl4UHZKRUx4V1o5UzNNSTc5SDctdGVtNnFyRllQM2FvanJHUExEXzdaZkFVVzJJb3BqWkRGMlZfNkZxZG1hTjlnS1NpMVF0WkkweG16aVBHOVVtaXhub01IUXhKVWNYSFUxZ1huSVkwaDVNT1F5aW03dWpJMi0tMWJfbEQtRnV4TVRBTEZKd2g?oc=5" target="_blank">"Vaca Muerta es lo mejor que le puede pasar al agro", afirmó el CEO de Adecoagro - Diario Río Negro</a></div>
+    <div class="article-meta">
+      <span class="article-time">Fri, 11 Dec 2026 00:00:00 GMT &middot; Diario Río Negro</span>
+      <span class="badge badge-pos">Positivo</span>
+      <span class="badge badge-adec">ADECOAGRO</span>
+    </div>
+    
+    <a href="https://news.google.com/rss/articles/CBMitAFBVV95cUxOcE8wRm9RNnNEa3pmaF8tUDlZWDdTSDExVVhSRmRWT2pjS0RtS3RqdzZzQlpweXA3bHkyWWpQb0JYR3AwRW1FTlMzN3NBNUNEem5YbG9aQUdObkVtdi11R1FBVWdQLWo4STd0djJ5WkdmSnZ4eUczUGdYcVBrZUIwWUw0eGpfMVIzZVd0c2t4cGhqU2lqakRQdHZPaXZGbDN6ZnBTeXNCd2pVSHBUbHdGODdDRkrSAbwBQVVfeXFMUGplQjc3bGZjT3lmXzNRTjZSOC1yTmV1cThIU1VOQThIM25HTHIzMU1waUFIdjl4UHZKRUx4V1o5UzNNSTc5SDctdGVtNnFyRllQM2FvanJHUExEXzdaZkFVVzJJb3BqWkRGMlZfNkZxZG1hTjlnS1NpMVF0WkkweG16aVBHOVVtaXhub01IUXhKVWNYSFUxZ1huSVkwaDVNT1F5aW03dWpJMi0tMWJfbEQtRnV4TVRBTEZKd2g?oc=5" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxOcE8wRm9RNnNEa3pmaF8tUDlZWDdTSDExVVhSRmRWT2pjS0RtS3RqdzZzQlpweXA3bHkyWWpQb0JYR3AwRW1FTlMzN3NBNUNEem5YbG9aQUdObkVtdi11R1FBVWdQLWo4STd0djJ5WkdmSnZ4eUczUGdYcVBrZUIwWUw0eGpfMVIzZVd0c2t4cGhqU2lqakRQdHZPaXZGbDN6ZnBTeXNCd2pVSHBUbHdGODdDRkrSAbwBQVVfeXFMUGplQjc3bGZjT3lmXzNRTjZSOC1yTmV1cThIU1VOQThIM25HTHIzMU1waUFIdjl4UHZKRUx4V1o5UzNNSTc5SDctdGVtNnFyRllQM2FvanJHUExEXzdaZkFVVzJJb3BqWkRGMlZfNkZxZG1hTjlnS1NpMVF0WkkweG16aVBHOVVtaXhub01IUXhKVWNYSFUxZ1huSVkwaDVNT1F5aW03dWpJMi0tMWJfbEQtRnV4TVRBTEZKd2g?oc=5" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://news.google.com/rss/articles/CBMitAFBVV95cUxOcE8wRm9RNnNEa3pmaF8tUDlZWDdTSDExVVhSRmRWT2pjS0RtS3RqdzZzQlpweXA3bHkyWWpQb0JYR3AwRW1FTlMzN3NBNUNEem5YbG9aQUdObkVtdi11R1FBVWdQLWo4STd0djJ5WkdmSnZ4eUczUGdYcVBrZUIwWUw0eGpfMVIzZVd0c2t4cGhqU2lqakRQdHZPaXZGbDN6ZnBTeXNCd2pVSHBUbHdGODdDRkrSAbwBQVVfeXFMUGplQjc3bGZjT3lmXzNRTjZSOC1yTmV1cThIU1VOQThIM25HTHIzMU1waUFIdjl4UHZKRUx4V1o5UzNNSTc5SDctdGVtNnFyRllQM2FvanJHUExEXzdaZkFVVzJJb3BqWkRGMlZfNkZxZG1hTjlnS1NpMVF0WkkweG16aVBHOVVtaXhub01IUXhKVWNYSFUxZ1huSVkwaDVNT1F5aW03dWpJMi0tMWJfbEQtRnV4TVRBTEZKd2g?oc=5" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="web">
+    <div class="article-title"><a href="https://it.finance.yahoo.com/quote/AGRO/profile/" target="_blank">Profilo della società Adecoagro S.A. (AGRO) e relativi dati</a></div>
+    <div class="article-meta">
+      <span class="article-time">hace 21 horas &middot; Yahoo Finance</span>
+      <span class="badge badge-neu">Neutro</span>
+      <span class="badge badge-adec">ADECOAGRO</span>
+    </div>
+    
+    <a href="https://it.finance.yahoo.com/quote/AGRO/profile/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://it.finance.yahoo.com/quote/AGRO/profile/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://it.finance.yahoo.com/quote/AGRO/profile/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="web">
+    <div class="article-title"><a href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://tn.com.ar/campo/2026/12/10/gas-barato-para-un-agro-mas-competitivo-el-plan-de-inversion-para-producir-5-millones-de-toneladas-de-fertilizante-en-el-pais/&amp;ct=ga&amp;cd=CAIyGjNmOGNiMTNkZmUwODM0MGQ6Y29tOmVzOlVT&amp;usg=AOvVaw1ld3aCoYn-cfZz7y7h5847" target="_blank">Gas barato, urea competitiva: el plan para producir 5 millones de toneladas de fertilizante en el país</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T16:47:58Z &middot; google.com</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://tn.com.ar/campo/2026/12/10/gas-barato-para-un-agro-mas-competitivo-el-plan-de-inversion-para-producir-5-millones-de-toneladas-de-fertilizante-en-el-pais/" target="_blank" style="color:var(--text-3);text-decoration:underline">Todo Noticias</a></div>
+    <a href="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://tn.com.ar/campo/2026/12/10/gas-barato-para-un-agro-mas-competitivo-el-plan-de-inversion-para-producir-5-millones-de-toneladas-de-fertilizante-en-el-pais/&amp;ct=ga&amp;cd=CAIyGjNmOGNiMTNkZmUwODM0MGQ6Y29tOmVzOlVT&amp;usg=AOvVaw1ld3aCoYn-cfZz7y7h5847" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://tn.com.ar/campo/2026/12/10/gas-barato-para-un-agro-mas-competitivo-el-plan-de-inversion-para-producir-5-millones-de-toneladas-de-fertilizante-en-el-pais/&amp;ct=ga&amp;cd=CAIyGjNmOGNiMTNkZmUwODM0MGQ6Y29tOmVzOlVT&amp;usg=AOvVaw1ld3aCoYn-cfZz7y7h5847" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.google.com/url?rct=j&amp;sa=t&amp;url=https://tn.com.ar/campo/2026/12/10/gas-barato-para-un-agro-mas-competitivo-el-plan-de-inversion-para-producir-5-millones-de-toneladas-de-fertilizante-en-el-pais/&amp;ct=ga&amp;cd=CAIyGjNmOGNiMTNkZmUwODM0MGQ6Y29tOmVzOlVT&amp;usg=AOvVaw1ld3aCoYn-cfZz7y7h5847" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li></ul>
+      </div>
+    </details>
+
+  </section>
+
+  
+
+  <section class="section" id="sec-empresas">
+    <div class="section-header">
+      <span class="section-icon">&#127970;</span>
+      <h2 class="section-title">Empresas Asociadas</h2>
+      <span class="section-count">1 art&iacute;culos &middot; 1 empresas</span>
+    </div>
+    <div class="summary-card">Profertil, empresa asociada estratégica de Adecoagro, presentó solicitud formal de adhesión al RIGI por USD 1.800 millones para financiar expansión de capacidad productiva en Bahía Blanca. Este movimiento corporativo refleja la estrategia integrada de Adecoagro en la cadena de valor de fertilizantes y energía.</div>
+        <div class="dashboard-row">
+      <div class="chart-card">
+        <div class="chart-card-title">Distribuci&oacute;n de Sentimiento</div>
+        <div class="chart-container"><canvas id="chartEmpSent"></canvas></div>
+      </div>
+      <div class="chart-card">
+        <div class="chart-card-title">Empresas con Cobertura</div>
+        <div class="chart-container"><canvas id="chartEmpVol"></canvas></div>
+      </div>
+    </div>
+    <div style="margin-top:8px"><details class="empresa-accordion">
+    <summary>
+      <span style="width:8px;height:8px;border-radius:50%;background:var(--pos);display:inline-block;flex-shrink:0"></span>
+      <span class="empresa-name">Profertil</span>
+      <span class="empresa-badge">1 art.</span>
+    </summary>
+    <div style="padding:14px 18px">
+      <ul class="article-list">
+        <li class="article-item" data-sentimiento="positivo" data-prefix="emp">
+    <div class="article-title"><a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQenF3aGlidlp0OTBNRkZBQ29YU1VMb3VFT014OW44SkhkX3I0aUtxc19DNWYtdkFKV1NVdWNGUWFVckt5Y09kRy1ZWFlwSEZ4QTdFMmRJdi1MQ3plR2dwTHFYaVk0Y2xVS011NGwtbEItZ3hRSVMwVU1jSVRHcmpfM3ZndjJOTV9GYVlxZmt0RzJnOE1yeVVLak1JemMwdXRJ0gGmAUFVX3lxTE1JOGRyS1M0VmFoa3ExUE9zRkZwZi1NYnFtM29sa0JXTmhvRkQ1bHZ3TDFFT2NFTmJuU284VEFmLWVQU3RrSXBTRGJ1eW9VMU4teXQ2eVpGN1RveThMX1V4aktrNDRFN29BV0pPaTJnRmdsdlpmbFZVMGpHSU9iUkp4eGNSRU1wS2xGbTliZkpnbkhOdS1jVVAtNmg0Q2NQY01JaVJaZkE?oc=5" target="_blank">Profertil pide adherirse al RIGI por US$1.800M para invertir en Bahía Blanca - Urgente24</a></div>
+    <div class="article-meta">
+      <span class="article-time">Thu, 10 Dec 2026 20:41:00 GMT &middot; Urgente24</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://news.google.com/rss/articles/CBMioAFBVV95cUxQenF3aGlidlp0OTBNRkZBQ29YU1VMb3VFT014OW44SkhkX3I0aUtxc19DNWYtdkFKV1NVdWNGUWFVckt5Y09kRy1ZWFlwSEZ4QTdFMmRJdi1MQ3plR2dwTHFYaVk0Y2xVS011NGwtbEItZ3hRSVMwVU1jSVRHcmpfM3ZndjJOTV9GYVlxZmt0RzJnOE1yeVVLak1JemMwdXRJ0gGmAUFVX3lxTE1JOGRyS1M0VmFoa3ExUE9zRkZwZi1NYnFtM29sa0JXTmhvRkQ1bHZ3TDFFT2NFTmJuU284VEFmLWVQU3RrSXBTRGJ1eW9VMU4teXQ2eVpGN1RveThMX1V4aktrNDRFN29BV0pPaTJnRmdsdlpmbFZVMGpHSU9iUkp4eGNSRU1wS2xGbTliZkpnbkhOdS1jVVAtNmg0Q2NQY01JaVJaZkE?oc=5" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxQenF3aGlidlp0OTBNRkZBQ29YU1VMb3VFT014OW44SkhkX3I0aUtxc19DNWYtdkFKV1NVdWNGUWFVckt5Y09kRy1ZWFlwSEZ4QTdFMmRJdi1MQ3plR2dwTHFYaVk0Y2xVS011NGwtbEItZ3hRSVMwVU1jSVRHcmpfM3ZndjJOTV9GYVlxZmt0RzJnOE1yeVVLak1JemMwdXRJ0gGmAUFVX3lxTE1JOGRyS1M0VmFoa3ExUE9zRkZwZi1NYnFtM29sa0JXTmhvRkQ1bHZ3TDFFT2NFTmJuU284VEFmLWVQU3RrSXBTRGJ1eW9VMU4teXQ2eVpGN1RveThMX1V4aktrNDRFN29BV0pPaTJnRmdsdlpmbFZVMGpHSU9iUkp4eGNSRU1wS2xGbTliZkpnbkhOdS1jVVAtNmg0Q2NQY01JaVJaZkE?oc=5" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://news.google.com/rss/articles/CBMioAFBVV95cUxQenF3aGlidlp0OTBNRkZBQ29YU1VMb3VFT014OW44SkhkX3I0aUtxc19DNWYtdkFKV1NVdWNGUWFVckt5Y09kRy1ZWFlwSEZ4QTdFMmRJdi1MQ3plR2dwTHFYaVk0Y2xVS011NGwtbEItZ3hRSVMwVU1jSVRHcmpfM3ZndjJOTV9GYVlxZmt0RzJnOE1yeVVLak1JemMwdXRJ0gGmAUFVX3lxTE1JOGRyS1M0VmFoa3ExUE9zRkZwZi1NYnFtM29sa0JXTmhvRkQ1bHZ3TDFFT2NFTmJuU284VEFmLWVQU3RrSXBTRGJ1eW9VMU4teXQ2eVpGN1RveThMX1V4aktrNDRFN29BV0pPaTJnRmdsdlpmbFZVMGpHSU9iUkp4eGNSRU1wS2xGbTliZkpnbkhOdS1jVVAtNmg0Q2NQY01JaVJaZkE?oc=5" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li>
+      </ul>
+    </div>
+  </details></div>
+  </section>
+
+
+  <section class="section" id="sec-sector">
+    <div class="section-header">
+      <span class="section-icon">&#127807;</span>
+      <h2 class="section-title">Sector Agro</h2>
+      <span class="section-count">31 art&iacute;culos</span>
+    </div>
+    <div class="summary-card">El sector agroindustrial mostró dinamismo mixto. Destacan: recuperación en ventas de soja (10% en noviembre, 2,3 millones de toneladas), crecimiento en zafra de toros (23%), mejora en calidad de trigo 2026/27, e inversión de USD 100 millones en reactivación de aceitera histórica. En contrapunto, presiones en ganadería lechera (-5% rodeo), retracción en precio de carne vacuna, y complejidades en sector lácteo (suspensión venta de SanCor). Iniciativas de crédito agrícola (5,75% tasas) y cuota de exportación de carne a EE.UU. (20.000 toneladas) generan expectativas positivas.</div>
+    <div class="dashboard-row">
+      <div class="chart-card">
+        <div class="chart-card-title">Distribuci&oacute;n de Sentimiento</div>
+        <div class="chart-container"><canvas id="chartSecSent"></canvas></div>
+      </div>
+    </div>
+    <details class="accordion" style="margin-top:20px">
+      <summary>Ver 31 art&iacute;culos <span class="accordion-arrow">&#9660;</span></summary>
+      <div class="accordion-body">
+        <div class="filter-bar">
+          <button class="filter-btn filter-btn-all active" onclick="filtrar('sec','all',this)">Todos (31)</button>
+          <button class="filter-btn filter-btn-pos" onclick="filtrar('sec','positivo',this)">Positivo (16)</button>
+          <button class="filter-btn filter-btn-neu" onclick="filtrar('sec','neutro',this)">Neutro (6)</button>
+          <button class="filter-btn filter-btn-neg" onclick="filtrar('sec','negativo',this)">Negativo (9)</button>
+        </div>
+        <ul class="article-list"><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/us100-millones-reinauguraron-una-historica-aceitera-que-busca-cuadruplicar-su-produccion-nid10122026/" target="_blank">US$100 millones en inversión: reinauguraron una histórica aceitera que busca cuadruplicar su producción</a></div>
+    <div class="article-meta">
+      <span class="article-time">Thu, 10 Dec 2026 19:35:02 +0000 &middot; La Nación</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://www.lanacion.com.ar/economia/campo/us100-millones-reinauguraron-una-historica-aceitera-que-busca-cuadruplicar-su-produccion-nid10122026/" target="_blank" style="color:var(--text-3);text-decoration:underline">LA NACION</a></div>
+    <a href="https://www.lanacion.com.ar/economia/campo/us100-millones-reinauguraron-una-historica-aceitera-que-busca-cuadruplicar-su-produccion-nid10122026/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/us100-millones-reinauguraron-una-historica-aceitera-que-busca-cuadruplicar-su-produccion-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/us100-millones-reinauguraron-una-historica-aceitera-que-busca-cuadruplicar-su-produccion-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://campodirecto.com.ar/banco-nacion-ofrece-creditos-para-maquinaria-agricola-con-tasas-desde-el-575/" target="_blank">Banco Nación: créditos para maquinaria agrícola</a></div>
+    <div class="article-meta">
+      <span class="article-time">hace 19 horas &middot; Campo Directo</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://campodirecto.com.ar/banco-nacion-ofrece-creditos-para-maquinaria-agricola-con-tasas-desde-el-575/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://campodirecto.com.ar/banco-nacion-ofrece-creditos-para-maquinaria-agricola-con-tasas-desde-el-575/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://campodirecto.com.ar/banco-nacion-ofrece-creditos-para-maquinaria-agricola-con-tasas-desde-el-575/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/estados-unidos/heredo-granja-1866-construyo-negocio-30-millones-dolares-ahora-advierte-ganaderia-eeuu-cambio-siempre_0_8e7kvuP9DW.html" target="_blank">Heredó una granja de 1866, construyó un negocio de 30 millones de dólares y ahora advierte que la ganadería de EE.UU. cambió para siempre</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T12:11:47Z &middot; Clarín</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/estados-unidos/heredo-granja-1866-construyo-negocio-30-millones-dolares-ahora-advierte-ganaderia-eeuu-cambio-siempre_0_8e7kvuP9DW.html" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/estados-unidos/heredo-granja-1866-construyo-negocio-30-millones-dolares-ahora-advierte-ganaderia-eeuu-cambio-siempre_0_8e7kvuP9DW.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/estados-unidos/heredo-granja-1866-construyo-negocio-30-millones-dolares-ahora-advierte-ganaderia-eeuu-cambio-siempre_0_8e7kvuP9DW.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/rural/precio-asado-3-noviembre-mostradores-corte-vacuno-cayo_0_v57yLyHINp.html" target="_blank">"Totalmente contrafáctico": el precio del asado bajó más del 3% en noviembre en los mostradores y fue el corte vacuno que más cayó</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T14:22:14Z &middot; Clarín</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/rural/precio-asado-3-noviembre-mostradores-corte-vacuno-cayo_0_v57yLyHINp.html" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/precio-asado-3-noviembre-mostradores-corte-vacuno-cayo_0_v57yLyHINp.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/precio-asado-3-noviembre-mostradores-corte-vacuno-cayo_0_v57yLyHINp.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/revista-n/pasamontanas-bombas-semillas-mision-llenar-plantas-buenos-aires_0_9Rsun7bUIU.html" target="_blank">Pasamontañas, bombas de semillas y una misión: llenar de plantas Buenos Aires</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T14:00:37Z &middot; Clarín</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/revista-n/pasamontanas-bombas-semillas-mision-llenar-plantas-buenos-aires_0_9Rsun7bUIU.html" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/revista-n/pasamontanas-bombas-semillas-mision-llenar-plantas-buenos-aires_0_9Rsun7bUIU.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/revista-n/pasamontanas-bombas-semillas-mision-llenar-plantas-buenos-aires_0_9Rsun7bUIU.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/rural/mejoraron-ventas-soja-noviembre-todavia-resta-comercializarse-us-5400-us-6000-millones-cosecha-202526_0_SiHYMCpA3A.html" target="_blank">Mejoraron las ventas de soja en noviembre: todavía resta comercializarse entre US$ 5.400 y US$ 6.000 millones de la cosecha 2025/26</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T13:49:13Z &middot; Clarín</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/rural/mejoraron-ventas-soja-noviembre-todavia-resta-comercializarse-us-5400-us-6000-millones-cosecha-202526_0_SiHYMCpA3A.html" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/mejoraron-ventas-soja-noviembre-todavia-resta-comercializarse-us-5400-us-6000-millones-cosecha-202526_0_SiHYMCpA3A.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/mejoraron-ventas-soja-noviembre-todavia-resta-comercializarse-us-5400-us-6000-millones-cosecha-202526_0_SiHYMCpA3A.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/mas-livianos-resistentes-y-respirables-como-son-los-modernos-trajes-de-proteccion-para-los-nid10122026/" target="_blank">Más livianos, resistentes y respirables: cómo son los modernos trajes de protección para los aplicadores</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T20:07:12.592Z &middot; La Nación</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/mas-livianos-resistentes-y-respirables-como-son-los-modernos-trajes-de-proteccion-para-los-nid10122026/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/mas-livianos-resistentes-y-respirables-como-son-los-modernos-trajes-de-proteccion-para-los-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/mas-livianos-resistentes-y-respirables-como-son-los-modernos-trajes-de-proteccion-para-los-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/una-hermosa-lluvia-el-agua-llego-en-un-momento-clave-para-los-maices-y-permitiran-acelerar-la-nid10122026/" target="_blank">“Hermosa lluvia”: el agua llegó en un momento clave para los maíces y permitirá acelerar la siembra de soja</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T17:41:33.571Z &middot; La Nación</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/una-hermosa-lluvia-el-agua-llego-en-un-momento-clave-para-los-maices-y-permitiran-acelerar-la-nid10122026/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/una-hermosa-lluvia-el-agua-llego-en-un-momento-clave-para-los-maices-y-permitiran-acelerar-la-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/una-hermosa-lluvia-el-agua-llego-en-un-momento-clave-para-los-maices-y-permitiran-acelerar-la-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/expectativa-el-gobierno-abrio-la-inscripcion-para-la-cuota-de-20000-toneladas-de-carne-a-eeuu-nid10122026/" target="_blank">Expectativa: el Gobierno abrió la inscripción para la cuota de 20.000 toneladas de carne a EE.UU. mientras negocia la renovación del cupo ampliado</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T15:41:25.922Z &middot; La Nación</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/expectativa-el-gobierno-abrio-la-inscripcion-para-la-cuota-de-20000-toneladas-de-carne-a-eeuu-nid10122026/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/expectativa-el-gobierno-abrio-la-inscripcion-para-la-cuota-de-20000-toneladas-de-carne-a-eeuu-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/expectativa-el-gobierno-abrio-la-inscripcion-para-la-cuota-de-20000-toneladas-de-carne-a-eeuu-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/el-iva-de-los-exportadores-un-paso-hacia-la-recuperacion-del-capital-de-trabajo-nid10122026/" target="_blank">El IVA de los exportadores: un paso hacia la recuperación del capital de trabajo</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T14:16:27.858Z &middot; La Nación</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/el-iva-de-los-exportadores-un-paso-hacia-la-recuperacion-del-capital-de-trabajo-nid10122026/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/el-iva-de-los-exportadores-un-paso-hacia-la-recuperacion-del-capital-de-trabajo-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/el-iva-de-los-exportadores-un-paso-hacia-la-recuperacion-del-capital-de-trabajo-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.infobae.com/revista-chacra/2026/12/11/trigo-record-los-puertos-argentinos-reciben-casi-2500-camiones-por-dia/" target="_blank">Trigo récord: los puertos argentinos reciben casi 2.500 camiones por día</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T12:00:01.668Z &middot; Infobae</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.infobae.com/revista-chacra/2026/12/11/trigo-record-los-puertos-argentinos-reciben-casi-2500-camiones-por-dia/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.infobae.com/revista-chacra/2026/12/11/trigo-record-los-puertos-argentinos-reciben-casi-2500-camiones-por-dia/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.infobae.com/revista-chacra/2026/12/11/trigo-record-los-puertos-argentinos-reciben-casi-2500-camiones-por-dia/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.perfil.com/economia/las-ventas-de-los-productores-de-soja-subieron-10-en-noviembre-y-llegaron-a-23-millones-de-toneladas-a0oF83N0IvTi" target="_blank">Las ventas de los productores de soja subieron 10% en noviembre y llegaron a 2,3 millones de toneladas</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T22:02:07Z &middot; Perfil</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://www.perfil.com/economia/las-ventas-de-los-productores-de-soja-subieron-10-en-noviembre-y-llegaron-a-23-millones-de-toneladas-a0oF83N0IvTi" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.perfil.com/economia/las-ventas-de-los-productores-de-soja-subieron-10-en-noviembre-y-llegaron-a-23-millones-de-toneladas-a0oF83N0IvTi" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.perfil.com/economia/las-ventas-de-los-productores-de-soja-subieron-10-en-noviembre-y-llegaron-a-23-millones-de-toneladas-a0oF83N0IvTi" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/11/trigo-202627-las-primeras-senales-de-calidad-en-cordoba-y-santa-fe-llegan-con-un-mercado-de-oferta-abundante/" target="_blank">Trigo 2026/27: las primeras señales de calidad en Córdoba y Santa Fe llegan con un mercado de oferta abundante</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T07:40:24-03:00 &middot; TN</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/11/trigo-202627-las-primeras-senales-de-calidad-en-cordoba-y-santa-fe-llegan-con-un-mercado-de-oferta-abundante/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/11/trigo-202627-las-primeras-senales-de-calidad-en-cordoba-y-santa-fe-llegan-con-un-mercado-de-oferta-abundante/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/11/trigo-202627-las-primeras-senales-de-calidad-en-cordoba-y-santa-fe-llegan-con-un-mercado-de-oferta-abundante/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/10/la-justicia-rechazo-la-quiebra-de-una-reconocida-forestal-y-una-compania-propuso-una-inversion-millonaria-para-reactivarla/" target="_blank">La Justicia rechazó la quiebra de una reconocida forestal y una compañía propuso una inversión millonaria para reactivarla</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T19:27:34-03:00 &middot; TN</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/10/la-justicia-rechazo-la-quiebra-de-una-reconocida-forestal-y-una-compania-propuso-una-inversion-millonaria-para-reactivarla/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/10/la-justicia-rechazo-la-quiebra-de-una-reconocida-forestal-y-una-compania-propuso-una-inversion-millonaria-para-reactivarla/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/10/la-justicia-rechazo-la-quiebra-de-una-reconocida-forestal-y-una-compania-propuso-una-inversion-millonaria-para-reactivarla/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/10/recuperacion-de-la-cria-ganadera-el-mercado-de-reproductores-refleja-que-la-zafra-de-toros-crecio-23-este-ano/" target="_blank">Recuperación de la cría ganadera: el mercado de reproductores refleja que la zafra de toros creció 23% este año</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T11:10:05-03:00 &middot; TN</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/10/recuperacion-de-la-cria-ganadera-el-mercado-de-reproductores-refleja-que-la-zafra-de-toros-crecio-23-este-ano/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/10/recuperacion-de-la-cria-ganadera-el-mercado-de-reproductores-refleja-que-la-zafra-de-toros-crecio-23-este-ano/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/10/recuperacion-de-la-cria-ganadera-el-mercado-de-reproductores-refleja-que-la-zafra-de-toros-crecio-23-este-ano/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="positivo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/10/fenomeno-de-el-nino-lanzan-un-sistema-gratuito-para-que-los-municipios-alerten-por-whatsapp-ante-el-riesgo-de-inundaciones/" target="_blank">Fenómeno de “El Niño”: lanzan un sistema gratuito para que los municipios alerten por WhatsApp ante el riesgo de inundaciones</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T10:45:56-03:00 &middot; TN</span>
+      <span class="badge badge-pos">Positivo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/10/fenomeno-de-el-nino-lanzan-un-sistema-gratuito-para-que-los-municipios-alerten-por-whatsapp-ante-el-riesgo-de-inundaciones/" target="_blank" class="article-link" style="color:var(--pos)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/10/fenomeno-de-el-nino-lanzan-un-sistema-gratuito-para-que-los-municipios-alerten-por-whatsapp-ante-el-riesgo-de-inundaciones/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/10/fenomeno-de-el-nino-lanzan-un-sistema-gratuito-para-que-los-municipios-alerten-por-whatsapp-ante-el-riesgo-de-inundaciones/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://bichosdecampo.com/quien-paga-mas-la-justicia-reactiva-la-venta-de-los-activos-de-sancor-y-la-apertura-de-ofertas-podria-concretarse-a-comienzos-de-2027/" target="_blank">¿Quién paga más? La Justicia reactiva la venta de los activos de Sancor y la apertura de ofertas podría concretarse a comienzos de 2027</a></div>
+    <div class="article-meta">
+      <span class="article-time">Thu, 10 Dec 2026 19:04:31 +0000 &middot; Bichos de Campo</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    
+    <a href="https://bichosdecampo.com/quien-paga-mas-la-justicia-reactiva-la-venta-de-los-activos-de-sancor-y-la-apertura-de-ofertas-podria-concretarse-a-comienzos-de-2027/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://bichosdecampo.com/quien-paga-mas-la-justicia-reactiva-la-venta-de-los-activos-de-sancor-y-la-apertura-de-ofertas-podria-concretarse-a-comienzos-de-2027/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://bichosdecampo.com/quien-paga-mas-la-justicia-reactiva-la-venta-de-los-activos-de-sancor-y-la-apertura-de-ofertas-podria-concretarse-a-comienzos-de-2027/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/rural/surco-surtidor-cuenta-cambio_0_hoJdEWZ9Vn.html" target="_blank">Del surco al surtidor,  la cuenta cambió</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T18:57:36Z &middot; Clarín</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/rural/surco-surtidor-cuenta-cambio_0_hoJdEWZ9Vn.html" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/surco-surtidor-cuenta-cambio_0_hoJdEWZ9Vn.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/surco-surtidor-cuenta-cambio_0_hoJdEWZ9Vn.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/sociedad/azucar-alta-en-sangre-que-le-pasa-al-cuerpo-cuando-sube-la-glucemia-segun-un-especialista-nid10122026/" target="_blank">Azúcar alta en sangre: qué le pasa al cuerpo cuando sube la glucemia, según un especialista</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T21:00:00Z &middot; La Nación</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/sociedad/azucar-alta-en-sangre-que-le-pasa-al-cuerpo-cuando-sube-la-glucemia-segun-un-especialista-nid10122026/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/sociedad/azucar-alta-en-sangre-que-le-pasa-al-cuerpo-cuando-sube-la-glucemia-segun-un-especialista-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/sociedad/azucar-alta-en-sangre-que-le-pasa-al-cuerpo-cuando-sube-la-glucemia-segun-un-especialista-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/sociedad/cual-es-la-semilla-que-puede-ayudar-a-mantener-la-masa-muscular-y-como-incorporarla-en-dias-de-calor-nid10122026/" target="_blank">Cuál es la semilla que puede ayudar a mantener la masa muscular y cómo incorporarla en días de calor</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T21:00:00Z &middot; La Nación</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/sociedad/cual-es-la-semilla-que-puede-ayudar-a-mantener-la-masa-muscular-y-como-incorporarla-en-dias-de-calor-nid10122026/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/sociedad/cual-es-la-semilla-que-puede-ayudar-a-mantener-la-masa-muscular-y-como-incorporarla-en-dias-de-calor-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/sociedad/cual-es-la-semilla-que-puede-ayudar-a-mantener-la-masa-muscular-y-como-incorporarla-en-dias-de-calor-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/lifestyle/socrates-filosofo-griego-no-consiste-en-encontrar-a-alguien-que-nos-admire-nid10122026/" target="_blank">Sócrates, filósofo griego: “No consiste en encontrar a alguien que nos admire”</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T19:55:05.96Z &middot; La Nación</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://tn.com.ar/sociedad/2026/12/10/socrates-filosofo-griego-del-siglo-v-a-c-sobre-la-amistad-no-consiste-en-encontrar-a-alguien-que-nos-admire/" target="_blank" style="color:var(--text-3);text-decoration:underline">Todo Noticias</a></div>
+    <a href="https://www.lanacion.com.ar/lifestyle/socrates-filosofo-griego-no-consiste-en-encontrar-a-alguien-que-nos-admire-nid10122026/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/lifestyle/socrates-filosofo-griego-no-consiste-en-encontrar-a-alguien-que-nos-admire-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/lifestyle/socrates-filosofo-griego-no-consiste-en-encontrar-a-alguien-que-nos-admire-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="neutro" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/11/caminos-rurales-delito-rural-e-inta-entre-los-temas-que-debatieron-en-la-federacion-agraria-para-el-agro-de-santa-fe/" target="_blank">Caminos rurales, delito rural e INTA, entre los temas que debatieron en la Federación Agraria para el agro de Santa Fe</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T07:46:29-03:00 &middot; TN</span>
+      <span class="badge badge-neu">Neutro</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/11/caminos-rurales-delito-rural-e-inta-entre-los-temas-que-debatieron-en-la-federacion-agraria-para-el-agro-de-santa-fe/" target="_blank" class="article-link" style="color:var(--neu)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/11/caminos-rurales-delito-rural-e-inta-entre-los-temas-que-debatieron-en-la-federacion-agraria-para-el-agro-de-santa-fe/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/11/caminos-rurales-delito-rural-e-inta-entre-los-temas-que-debatieron-en-la-federacion-agraria-para-el-agro-de-santa-fe/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/puja-por-sancor-se-suspendio-la-venta-de-la-lactea-en-medio-de-una-pulseada-por-sus-activos-nid11122026/" target="_blank">Puja por SanCor: se suspendió la venta de la láctea en medio de una pulseada por sus activos</a></div>
+    <div class="article-meta">
+      <span class="article-time">Fri, 11 Dec 2026 06:00:00 +0000 &middot; La Nación</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    <div class="article-meta" style="margin-top:4px;font-size:0.78em;color:var(--text-3)">Tambi&eacute;n en: <a href="https://news.google.com/rss/articles/CBMi4AFBVV95cUxPRnVmOHI2ZXFpb3lDM0tQNjZVazU1QzZKNWlnNm51dTAyU3lhUFBmMkFQX2xENFJzbWgtWjBROHUtdVhBMjVnendjeEk3V2hHdFpOOVNFNjctbkRLanVvNk85cHFMMVdFQ3YzaVZBS2NTemJaSk5pelNodnkyRkdKclB5cV9lVjZrc1lnU2xBSFBER0xMdnVBdlotem1haHhTeDBINEhnSHdJRk5KMGU2MlFmWTc0UUJYSGF2RjkzY1BTWE9OMnZ2T292eVgwZDJiMHNmQTJ0TXd5UC1uaHR6cw?oc=5" target="_blank" style="color:var(--text-3);text-decoration:underline">La Nación</a> &middot; <a href="https://www.lanacion.com.ar/economia/campo/puja-por-sancor-se-suspendio-la-venta-de-la-lactea-en-medio-de-una-pulseada-por-sus-activos-nid11122026/" target="_blank" style="color:var(--text-3);text-decoration:underline">LA NACION</a></div>
+    <a href="https://www.lanacion.com.ar/economia/campo/puja-por-sancor-se-suspendio-la-venta-de-la-lactea-en-medio-de-una-pulseada-por-sus-activos-nid11122026/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/puja-por-sancor-se-suspendio-la-venta-de-la-lactea-en-medio-de-una-pulseada-por-sus-activos-nid11122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/puja-por-sancor-se-suspendio-la-venta-de-la-lactea-en-medio-de-una-pulseada-por-sus-activos-nid11122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.agrolatam.com/mercados-latam/venezuela-ingresan-20-000-toneladas-de-azucar-y-los-productores-temen-perder-la-mitad-del-precio/" target="_blank">¿Por qué podría caer un 50% el azúcar en Venezuela?</a></div>
+    <div class="article-meta">
+      <span class="article-time">hace 24 horas &middot; Agrolatam</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.agrolatam.com/mercados-latam/venezuela-ingresan-20-000-toneladas-de-azucar-y-los-productores-temen-perder-la-mitad-del-precio/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.agrolatam.com/mercados-latam/venezuela-ingresan-20-000-toneladas-de-azucar-y-los-productores-temen-perder-la-mitad-del-precio/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.agrolatam.com/mercados-latam/venezuela-ingresan-20-000-toneladas-de-azucar-y-los-productores-temen-perder-la-mitad-del-precio/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/rural/tambos-vacas-acelero-caida-rodeo-lechero-5-animales-ano-pasado_0_Rp8uOkBkr2.html" target="_blank">Menos tambos, pero también menos vacas: se aceleró la caída del rodeo lechero y hay 5% menos de animales que el año pasado</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T09:47:46Z &middot; Clarín</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/rural/tambos-vacas-acelero-caida-rodeo-lechero-5-animales-ano-pasado_0_Rp8uOkBkr2.html" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/tambos-vacas-acelero-caida-rodeo-lechero-5-animales-ano-pasado_0_Rp8uOkBkr2.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/tambos-vacas-acelero-caida-rodeo-lechero-5-animales-ano-pasado_0_Rp8uOkBkr2.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/rural/carne-fiestas-baja-precio-hacienda-aleja-posibilidad-aumentos_0_hLwPceytFc.html" target="_blank">La carne para las fiestas: la baja en el precio de la hacienda aleja la posibilidad de aumentos</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T09:09:45Z &middot; Clarín</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/rural/carne-fiestas-baja-precio-hacienda-aleja-posibilidad-aumentos_0_hLwPceytFc.html" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/rural/carne-fiestas-baja-precio-hacienda-aleja-posibilidad-aumentos_0_hLwPceytFc.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/rural/carne-fiestas-baja-precio-hacienda-aleja-posibilidad-aumentos_0_hLwPceytFc.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.clarin.com/videos/martin-llaryora-retenciones-peor-impuesto-existe_3_iDjP1RYszc.html" target="_blank">Martín Llaryora: "Las retenciones son el peor impuesto que existe"</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T21:01:35Z &middot; Clarín</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.clarin.com/videos/martin-llaryora-retenciones-peor-impuesto-existe_3_iDjP1RYszc.html" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.clarin.com/videos/martin-llaryora-retenciones-peor-impuesto-existe_3_iDjP1RYszc.html" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.clarin.com/videos/martin-llaryora-retenciones-peor-impuesto-existe_3_iDjP1RYszc.html" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/muy-por-debajo-del-costo-crecieron-las-exportaciones-de-vino-pero-los-productores-de-uva-no-cubren-nid10122026/" target="_blank">“Muy por debajo del costo”: crecieron las exportaciones de vino, pero los productores de uva no cubren los gastos</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T18:14:03.614Z &middot; La Nación</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/muy-por-debajo-del-costo-crecieron-las-exportaciones-de-vino-pero-los-productores-de-uva-no-cubren-nid10122026/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/muy-por-debajo-del-costo-crecieron-las-exportaciones-de-vino-pero-los-productores-de-uva-no-cubren-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/muy-por-debajo-del-costo-crecieron-las-exportaciones-de-vino-pero-los-productores-de-uva-no-cubren-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://www.lanacion.com.ar/economia/campo/en-ocho-de-los-once-meses-de-2026-el-precio-de-la-carne-vacuna-subio-menos-que-la-inflacion-nid10122026/" target="_blank">En ocho de once meses de 2026, el precio de la carne vacuna subió menos que la inflación</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T13:01:13.003Z &middot; La Nación</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://www.lanacion.com.ar/economia/campo/en-ocho-de-los-once-meses-de-2026-el-precio-de-la-carne-vacuna-subio-menos-que-la-inflacion-nid10122026/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://www.lanacion.com.ar/economia/campo/en-ocho-de-los-once-meses-de-2026-el-precio-de-la-carne-vacuna-subio-menos-que-la-inflacion-nid10122026/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://www.lanacion.com.ar/economia/campo/en-ocho-de-los-once-meses-de-2026-el-precio-de-la-carne-vacuna-subio-menos-que-la-inflacion-nid10122026/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/11/imputaron-a-3-personas-por-una-presunta-estafa-con-campos-que-suman-casi-447-hectareas/" target="_blank">Imputaron a 3 personas por una presunta estafa con campos que suman casi 447 hectáreas</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-11T07:31:44-03:00 &middot; TN</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/11/imputaron-a-3-personas-por-una-presunta-estafa-con-campos-que-suman-casi-447-hectareas/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/11/imputaron-a-3-personas-por-una-presunta-estafa-con-campos-que-suman-casi-447-hectareas/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/11/imputaron-a-3-personas-por-una-presunta-estafa-con-campos-que-suman-casi-447-hectareas/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li><li class="article-item" data-sentimiento="negativo" data-prefix="sec">
+    <div class="article-title"><a href="https://tn.com.ar/campo/2026/12/10/criadores-de-la-principal-raza-ganadera-advirtien-que-hay-mas-oferta-y-menos-demanda-interna/" target="_blank">Criadores de la principal raza ganadera advirtien que hay más oferta y menos demanda interna</a></div>
+    <div class="article-meta">
+      <span class="article-time">2026-12-10T15:13:17-03:00 &middot; TN</span>
+      <span class="badge badge-neg">Negativo</span>
+      
+    </div>
+    
+    <a href="https://tn.com.ar/campo/2026/12/10/criadores-de-la-principal-raza-ganadera-advirtien-que-hay-mas-oferta-y-menos-demanda-interna/" target="_blank" class="article-link" style="color:var(--neg)">Leer noticia &rarr;</a>
+    <div class="feedback-bar">
+  <button class="thumb thumb-up"   data-url="https://tn.com.ar/campo/2026/12/10/criadores-de-la-principal-raza-ganadera-advirtien-que-hay-mas-oferta-y-menos-demanda-interna/" onclick="votar(this,'up')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M14 9V5a3 3 0 0 0-3-3l-4 9v11h11.28a2 2 0 0 0 2-1.7l1.38-9a2 2 0 0 0-2-2.3zM7 22H4a2 2 0 0 1-2-2v-7a2 2 0 0 1 2-2h3"/></svg></button>
+  <button class="thumb thumb-down" data-url="https://tn.com.ar/campo/2026/12/10/criadores-de-la-principal-raza-ganadera-advirtien-que-hay-mas-oferta-y-menos-demanda-interna/" onclick="votar(this,'down')"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M10 15v4a3 3 0 0 0 3 3l4-9V2H5.72a2 2 0 0 0-2 1.7l-1.38 9a2 2 0 0 0 2 2.3zm7-13h2.67A2.31 2.31 0 0 1 22 4v7a2.31 2.31 0 0 1-2.33 2H17"/></svg></button>
+</div>
+  </li></ul>
+      </div>
+    </details>
+  </section>
+
+  <div style="margin-top:64px;padding-top:24px;border-top:1px solid var(--border);display:flex;justify-content:space-between;align-items:center;flex-wrap:wrap;gap:12px">
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.7em;color:var(--text-3);letter-spacing:0.06em">ADECOAGRO &mdash; INTELIGENCIA MEDI&Aacute;TICA</div>
+    <div style="font-family:'IBM Plex Mono',monospace;font-size:0.7em;color:var(--text-3)">Generado el 11/12/2026, 09:28:31</div>
+  </div>
+</div>
+
+<script>
+Chart.register(ChartDataLabels);
+Chart.defaults.font.family = "'IBM Plex Mono', monospace";
+Chart.defaults.color = '#5A8A6A';
+const LIME = '#D0F921';
+const POS  = '#3FB882';
+const NEU  = '#C9A84C';
+const NEG  = '#E05555';
+const sentColors = [POS, NEU, NEG];
+const donutOpts = () => ({
+  maintainAspectRatio: false, cutout: '65%',
+  plugins: {
+    legend: { position: 'right', labels: { color: '#5A8A6A', font:{size:11}, padding:14, boxWidth:10, boxHeight:10, usePointStyle:true } },
+    datalabels: { color: '#fff', font:{weight:'bold',size:12}, formatter: v => v > 0 ? v : '' }
+  }
+});
+if (document.getElementById('chartWebSent')) {
+  new Chart(document.getElementById('chartWebSent'), {
+    type:'doughnut',
+    data:{ labels:['Positivo','Neutro','Negativo'], datasets:[{ data:[3,2,0], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] },
+    options: donutOpts()
+  });
+}
+const fuenteLabels = ["Google news","Yahoo finance","Clarín","Diario río negro","Google"];
+const fuenteVals   = [1,1,1,1,1];
+if (fuenteLabels.length > 0) {
+  new Chart(document.getElementById('chartMarcas'), {
+    type:'bar',
+    data:{ labels:fuenteLabels, datasets:[{ data:fuenteVals, backgroundColor:LIME, barPercentage:0.55 }] },
+    options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{display:false}, datalabels:{anchor:'end',align:'end',color:'#5A8A6A',font:{size:11}} }, scales:{ x:{display:false,grace:'20%'}, y:{grid:{display:false},ticks:{color:'#5A8A6A',font:{size:10}}} } }
+  });
+}
+const treeData = [];
+const treeBgs  = [];
+if (treeData.length > 0) {
+  new Chart(document.getElementById('chartTreemap'), {
+    type:'treemap',
+    data:{ datasets:[{ tree:treeData, key:'v', groups:['g'], backgroundColor: ctx => treeBgs[ctx.dataIndex]||'#555', labels:{ display:true, formatter: ctx => ctx.raw.g ? [ctx.raw.g, ctx.raw.v] : '', color:'#fff', font:[{size:13,weight:'bold'},{size:11}] } }] },
+    options:{ maintainAspectRatio:false, plugins:{ legend:{display:false}, datalabels:{display:false} } }
+  });
+}
+if (document.getElementById('chartSocSent')) {
+  new Chart(document.getElementById('chartSocSent'), {
+    type:'doughnut',
+    data:{ labels:['Positivo','Neutro','Negativo'], datasets:[{ data:[0,0,0], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] },
+    options: donutOpts()
+  });
+}
+if (document.getElementById('chartSecSent')) {
+  new Chart(document.getElementById('chartSecSent'), {
+    type:'doughnut',
+    data:{ labels:['Positivo','Neutro','Negativo'], datasets:[{ data:[16,6,9], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] },
+    options: donutOpts()
+  });
+}
+if (document.getElementById('chartEmpSent')) {
+  new Chart(document.getElementById('chartEmpSent'), {
+    type:'doughnut',
+    data:{ labels:['Positivo','Neutro','Negativo'], datasets:[{ data:[1,0,0], backgroundColor:sentColors, borderWidth:0, hoverOffset:6 }] },
+    options: donutOpts()
+  });
+}
+if (document.getElementById('chartEmpVol')) {
+  const empLabels = ["Profertil"];
+  const empVals   = [1];
+  new Chart(document.getElementById('chartEmpVol'), {
+    type:'bar',
+    data:{ labels:empLabels, datasets:[{ data:empVals, backgroundColor:LIME, barPercentage:0.5 }] },
+    options:{ maintainAspectRatio:false, indexAxis:'y', plugins:{ legend:{display:false}, datalabels:{anchor:'end',align:'end',color:'#5A8A6A',font:{size:11}} }, scales:{ x:{display:false,grace:'20%'}, y:{grid:{display:false},ticks:{color:'#5A8A6A',font:{size:11}}} } }
+  });
+}
+function filtrar(prefix, sentimiento, btn) {
+  document.querySelectorAll('[data-prefix="'+prefix+'"]').forEach(el => {
+    el.classList.toggle('oculto', sentimiento !== 'all' && el.dataset.sentimiento !== sentimiento);
+  });
+  btn.closest('.filter-bar').querySelectorAll('.filter-btn').forEach(b => b.classList.remove('active'));
+  btn.classList.add('active');
+}
+const sections = document.querySelectorAll('section[id]');
+const navLinks  = document.querySelectorAll('.nav-link');
+const observer  = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      navLinks.forEach(l => l.classList.remove('active'));
+      const a = document.querySelector('.nav-link[href="#'+e.target.id+'"]');
+      if (a) a.classList.add('active');
+    }
+  });
+}, { rootMargin: '-30% 0px -60% 0px' });
+sections.forEach(s => observer.observe(s));
+</script>
+<script>
+(function(){
+  // FEEDBACK_ENDPOINT y USER_ID: reemplazados en tiempo de publicacion.
+  // Cuando IT confirme SharePoint/Power Automate, se inyectan valores reales.
+  var FEEDBACK_ENDPOINT = 'PLACEHOLDER_URL';
+  var USER_ID = 'PLACEHOLDER_USER';
+
+  window.votar = async function(btn, voto) {
+    var url = btn.dataset.url;
+    var payload = {
+      url_articulo: url,
+      voto: voto,
+      fecha: new Date().toISOString(),
+      reporte_url: window.location.href,
+      user_id: USER_ID
+    };
+    try {
+      await fetch(FEEDBACK_ENDPOINT, {
+        method: 'POST',
+        body: JSON.stringify(payload),
+        headers: { 'Content-Type': 'application/json' }
+      });
+      btn.classList.add('voted');
+      btn.parentElement.querySelectorAll('.thumb').forEach(function(b) {
+        if (b !== btn) b.disabled = true;
+      });
+    } catch (e) {
+      btn.textContent = '⚠';
+      btn.title = 'No se pudo enviar el voto (endpoint no configurado aun)';
+    }
+  };
+})();
+</script>
+</body>
+</html>
