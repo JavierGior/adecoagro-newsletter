@@ -1,0 +1,15 @@
+{
+  "report_url": "https://javiergior.github.io/adecoagro-newsletter/reporte-2026-12-16.html#access=ADCGnews2026",
+  "asunto": "Reporte Adecoagro — 17 de diciembre de 2026",
+  "fecha": "2026-12-16",
+  "hero_insights": [
+    "Adecoagro junto a ACA lideran inversión de US$ 1.800 millones en ampliación de producción de fertilizantes, posicionando a la compañía como actor clave en cadena estratégica nacional.",
+    "Implementación de IA de Kinebot en Adecoagro acelera procesos ergonómicos operativos, reflejando apuesta por modernización tecnológica en agro argentino.",
+    "Presión fiscal sobre renta agrícola alcanza 60-77% según cultivo, con margenes por debajo de promedios históricos pese a recuperación de ingresos; contexto desafiante para márgenes empresariales."
+  ],
+  "resumen_noticias": "Adecoagro protagoniza dos noticias principales de alto impacto. La empresa, junto a ACA, invertirá US$ 1.800 millones para ampliar la producción de fertilizantes en Argentina, posicionándose como un actor estratégico en la cadena de suministros agrícola. Paralelamente, Adecoagro implementa tecnología de inteligencia artificial de Kinebot para acelerar evaluaciones ergonómicas en operaciones, demostrando su compromiso con la modernización y eficiencia operativa en el sector agropecuario.",
+  "severity": "INFO",
+  "failed_branches": [],
+  "alert_subject": "",
+  "alert_body_html": ""
+}
