@@ -1,0 +1,15 @@
+{
+  "report_url": "https://javiergior.github.io/adecoagro-newsletter/reporte-2026-12-22.html#access=ADCGnews2026",
+  "asunto": "Reporte Adecoagro — 23 de diciembre de 2026",
+  "fecha": "2026-12-22",
+  "hero_insights": [
+    "Presión en márgenes ganaderos: relación de precios desfavorable para ganadería documentada en Bichos de Campo; Adecoagro requiere estrategia de cobertura en este segmento.",
+    "Oportunidad en expansión regional: Profertil proyecta megaplanta de 2,4M tn/año de urea hacia Brasil, alineada con diversificación estratégica de Adecoagro en Sudamérica.",
+    "Riesgo regulatorio UE en biocombustibles: proyecto europeo de sostenibilidad podría limitar acceso de producción argentina a mercados europeos en 2027."
+  ],
+  "resumen_noticias": "Adecoagro mantiene presencia en cobertura bursátil con seguimiento en TradingView sobre su capitalización en NYSE:AGRO. La empresa opera en un contexto de presión sectorial: mientras se registran caídas en precios de fertilizantes y glifosato, la mayoría de las empresas del sector ya completaron sus compras de insumos. Adicionalmente, se reporta deterioro en la relación de precios para el segmento ganadero, afectando márgenes de operación.",
+  "severity": "INFO",
+  "failed_branches": [],
+  "alert_subject": "",
+  "alert_body_html": ""
+}
