@@ -1,0 +1,15 @@
+{
+  "report_url": "https://javiergior.github.io/adecoagro-newsletter/reporte-2026-12-30.html#access=ADCGnews2026",
+  "asunto": "Reporte Adecoagro — 31 de diciembre de 2026",
+  "fecha": "2026-12-30",
+  "hero_insights": [
+    "Adecoagro experimentó retroceso bursátil el 30 de diciembre (reversión de ganancias previas en NYSE:AGRO), en contexto de volatilidad de mercado según Kalkine.",
+    "Regulación antideforestación de UE entró en vigencia afectando competitividad de exportaciones argentinas de soja y carne; Adecoagro requiere ajuste de protocolos de proveedores.",
+    "Crisis hídrica severa se intensifica: >1 millón hectáreas inundadas en valles Paraná-Paraguay con riesgo de Super Niño (2027), amenazando productividad de operaciones y cadenas de suministro asociadas."
+  ],
+  "resumen_noticias": "Adecoagro registró presencia mixta en noticias principales. La acción experimentó una caída en bolsa el 30 de diciembre, retrocediendo las ganancias del día anterior según reporte de Kalkine en Google News. Paralelamente, Clarín publicó un artículo sobre nuevas oportunidades en mercados de carbono, alineado con la estrategia de sostenibilidad del sector.",
+  "severity": "INFO",
+  "failed_branches": [],
+  "alert_subject": "",
+  "alert_body_html": ""
+}
